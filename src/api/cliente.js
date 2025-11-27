@@ -6,6 +6,15 @@ const api = axios.create({
     headers: { 'Content-Type': 'application/json' }
 });
 
+// Interceptor para adjuntar el token si existe
+api.interceptors.request.use((config) => {
+    const token = localStorage.getItem("token"); // o sessionStorage si prefieres
+    if (token) {
+        config.headers.Authorization = `Bearer ${token}`;
+    }
+    return config;
+});
+
 api.interceptors.response.use(
     (res) => res.data, // devolver solo data
     (error) => {
